@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Healthcare Support</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+
+  <div class="bg-white p-6 rounded shadow w-96">
+    <h2 class="text-xl font-bold text-center text-blue-600">
+      Healthcare Support Form
+    </h2>
+
+    <form id="form" class="mt-4 space-y-3">
+      <input type="text" placeholder="Name" required class="w-full border p-2 rounded">
+      <input type="email" placeholder="Email" required class="w-full border p-2 rounded">
+      <input type="text" placeholder="Phone" required class="w-full border p-2 rounded">
+      <textarea placeholder="Your problem" class="w-full border p-2 rounded"></textarea>
+
+      <button class="w-full bg-blue-600 text-white py-2 rounded">
+        Submit
+      </button>
+    </form>
+
+    <p id="msg" class="hidden mt-3 text-green-600 text-center"></p>
+  </div>
+
+  <script>
+    document.getElementById("form").onsubmit = function(e) {
+      e.preventDefault();
+      document.getElementById("msg").innerText =
+        "Thank you! Our support team will contact you soon.";
+      document.getElementById("msg").classList.remove("hidden");
+      this.reset();
+    }
+  </script>
+
+</body>
+</html>
